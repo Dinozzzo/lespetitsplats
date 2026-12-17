@@ -1,0 +1,84 @@
+/* La carte entière */
+.card {
+  width: 100%;
+  min-height: 731px;
+  overflow: hidden;
+  background-color: #fff;
+  border-radius: 21px;
+  box-shadow: 0 4px 34px rgba(0, 0, 0, 0.04);
+}
+
+/* Zone image : cadre de référence pour l'image (fill) et le badge */
+.imageWrapper {
+  position: relative;
+  height: 253px;
+}
+
+.image {
+  object-fit: cover;
+}
+
+/* Badge du temps, en haut à droite de l'image */
+.time {
+  position: absolute;
+  top: 21px;
+  right: 22px;
+  padding: 5px 15px;
+  background-color: var(--yellow);
+  border-radius: 14px;
+  font-size: 12px;
+}
+
+/* Zone texte */
+.content {
+  padding: 32px 25px 61px;
+}
+
+.title {
+  margin-bottom: 29px;
+  font-family: var(--font-anton), sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+/* "RECETTE" et "INGRÉDIENTS" */
+.subtitle {
+  margin-bottom: 15px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.08px;
+  text-transform: uppercase;
+  color: #7a7a7a;
+}
+
+/* Description coupée à 4 lignes avec "…" */
+.description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+  margin-bottom: 32px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* Liste des ingrédients sur 2 colonnes */
+.ingredients {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 21px 16px;
+  list-style: none;
+}
+
+.ingredientName {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.quantity {
+  display: block;
+  font-size: 14px;
+  color: #7a7a7a;
+}

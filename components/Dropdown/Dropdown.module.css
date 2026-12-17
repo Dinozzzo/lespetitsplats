@@ -1,0 +1,23 @@
+/* Bouton du dropdown fermé : texte à gauche, flèche à droite */
+.button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 195px;
+  height: 56px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 11px;
+  background-color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--black);
+  cursor: pointer;
+}
+
+/* Contour visible uniquement en navigation clavier */
+.button:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 2px;
+}

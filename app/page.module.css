@@ -3,6 +3,34 @@
   color: var(--yellow);
   font-size: 44px;
   text-transform: uppercase;
+  font-weight: 400;
+}
 
+.main {
+  background-color: var(--grey);
+  padding: 60px 0;
+}
+
+.container {
+  max-width: 1236px;
+  margin: 0 auto;
+}
+
+/* Barre au-dessus des cartes : dropdowns à gauche, compteur à droite */
+.filters {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 60px;
+}
+
+.dropdowns {
+  display: flex;
+  gap: 65px;
+}
+
+.count {
+  font-family: var(--font-anton), sans-serif;
+  font-size: 21px;
   font-weight: 400;
 }
