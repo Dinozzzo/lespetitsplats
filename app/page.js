@@ -3,6 +3,7 @@ import Header from "@/components/Header/Header";
 import SearchBar from "@/components/SearchBar/SearchBar";
 import RecipeList from "@/components/RecipeList/RecipeList";
 import Dropdown from "@/components/Dropdown/Dropdown";
+import recipes from "@/data/recipes.json";
 
 export default function Home() {
   return (
@@ -22,9 +23,11 @@ export default function Home() {
               <Dropdown label="Appareils" />
               <Dropdown label="Ustensiles" />
             </div>
-            <p className={styles.count}>50 recettes</p>
+            <p className={styles.count}>
+              {recipes.length} {recipes.length <= 1 ? "recette" : "recettes"}
+            </p>
           </div>
-          <RecipeList />
+          <RecipeList recipes={recipes} />
         </div>
       </main>
     </>

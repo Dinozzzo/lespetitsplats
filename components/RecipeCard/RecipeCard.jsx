@@ -1,41 +1,25 @@
 import Image from "next/image";
 import styles from "./RecipeCard.module.css";
 
-export default function RecipeCard() {
+export default function RecipeCard({ recipe }) {
   return (
     <article className={styles.card}>
       <div className={styles.imageWrapper}>
-        <Image className={styles.image} src="/images/recipes/Recette01.jpg" alt="Limonade de coco" fill />
-        <span className={styles.time}>10min</span>
+        <Image className={styles.image} src={`/images/recipes/${recipe.image}`} alt={recipe.name} sizes="(max-width: 1236px) 33vw, 380px" fill />
+        <span className={styles.time}>{`${recipe.time}min`}</span>
       </div>
       <div className={styles.content}>
-        <h2 className={styles.title}>Limonade de coco</h2>
+        <h2 className={styles.title}>{recipe.name}</h2>
         <h3 className={styles.subtitle}>Recette</h3>
-        <p className={styles.description}>
-          Mettre les glaçons à votre goût dans le blender, Ajouter le lait la crème de coco, le jus de 2 citrons et le sucre ensemble. Mixer jusqu&apos;à obtenir la consistance désirée.
-        </p>
+        <p className={styles.description}>{recipe.description}</p>
         <h3 className={styles.subtitle}>Ingrédients</h3>
         <ul className={styles.ingredients}>
-          <li>
-            <span className={styles.ingredientName}>Lait de coco</span>
-            <span className={styles.quantity}>400ml</span>
-          </li>
-          <li>
-            <span className={styles.ingredientName}>Crème de coco</span>
-            <span className={styles.quantity}>4 cuillères</span>
-          </li>
-          <li>
-            <span className={styles.ingredientName}>Glaçons</span>
-            <span className={styles.quantity}>2</span>
-          </li>
-          <li>
-            <span className={styles.ingredientName}>Jus de citron</span>
-            <span className={styles.quantity}>2</span>
-          </li>
-          <li>
-            <span className={styles.ingredientName}>Sucre</span>
-            <span className={styles.quantity}>20g</span>
-          </li>
+          {recipe.ingredients.map((item) => (
+            <li key={item.ingredient}>
+              <span className={styles.ingredientName}>{item.ingredient}</span>
+              <span className={styles.quantity}>{`${item.quantity ?? ""} ${item.unit ?? ""}`}</span>
+            </li>
+          ))}
         </ul>
       </div>
     </article>
