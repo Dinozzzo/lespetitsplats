@@ -4,10 +4,13 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import styles from "./page.module.css";
 
+// Page recette dynamique : /recette/[slug]
 export default async function RecipePage({ params }) {
+  // params est une Promise depuis Next 15
   const { slug } = await params;
   const recipe = recipes.find((item) => item.slug === slug);
 
+  // Slug inconnu : on bascule sur la page 404
   if (!recipe) {
     notFound();
   }

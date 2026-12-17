@@ -1,5 +1,6 @@
 import styles from "./SearchBar.module.css";
 
+// Barre de recherche principale (logique de recherche à venir)
 export default function SearchBar() {
   return (
     <form className={styles.form}>

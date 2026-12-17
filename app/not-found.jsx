@@ -1,6 +1,7 @@
 import styles from "./not-found.module.css";
 import Header from "@/components/Header/Header";
 
+// Page 404 : affichée pour une URL inconnue ou quand une page appelle notFound()
 export default function NotFound() {
   return (
     <main className={styles.main}>

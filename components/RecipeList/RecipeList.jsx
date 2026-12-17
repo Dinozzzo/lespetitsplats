@@ -1,6 +1,7 @@
 import styles from "./RecipeList.module.css";
 import RecipeCard from "../RecipeCard/RecipeCard";
 
+// Grille des recettes : reçoit la liste à afficher, sans savoir si elle est filtrée
 export default function RecipeList({ recipes }) {
   return (
     <ul className={styles.list}>

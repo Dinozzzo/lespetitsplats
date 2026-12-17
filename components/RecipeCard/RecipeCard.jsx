@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "./RecipeCard.module.css";
 
+// Carte d'une recette, entièrement cliquable grâce au lien du titre (étiré en CSS)
 export default function RecipeCard({ recipe }) {
   return (
     <article className={styles.card}>
@@ -18,19 +19,18 @@ export default function RecipeCard({ recipe }) {
         <h3 className={styles.subtitle}>Recette</h3>
         <p className={styles.description}>{recipe.description}</p>
 
-        {recipe.ustensils && (
-          <section>
-            <h3 className={styles.subtitle}>Ingrédients</h3>
-            <ul className={styles.ingredients}>
-              {recipe.ingredients.map((item) => (
-                <li key={item.ingredient}>
-                  <span className={styles.ingredientName}>{item.ingredient}</span>
-                  <span className={styles.quantity}>{`${item.quantity ?? ""} ${item.unit ?? ""}`}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
+        <section>
+          <h3 className={styles.subtitle}>Ingrédients</h3>
+          <ul className={styles.ingredients}>
+            {recipe.ingredients.map((item) => (
+              <li key={item.ingredient}>
+                <span className={styles.ingredientName}>{item.ingredient}</span>
+                {/* Quantité et unité sont optionnelles dans les données */}
+                <span className={styles.quantity}>{`${item.quantity ?? ""} ${item.unit ?? ""}`}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
     </article>
   );

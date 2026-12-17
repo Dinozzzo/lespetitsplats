@@ -1,5 +1,6 @@
 import styles from "./Tag.module.css";
 
+// Tag d'un filtre sélectionné : la suppression est gérée par le parent via onRemove
 export default function Tag({ label, onRemove }) {
   return (
     <span className={styles.tag}>

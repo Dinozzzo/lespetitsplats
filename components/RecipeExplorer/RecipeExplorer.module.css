@@ -20,7 +20,8 @@
 .filters {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
+  gap: 32px;
   margin-bottom: 60px;
 }
 
@@ -47,4 +48,7 @@
   font-family: var(--font-anton), sans-serif;
   font-size: 21px;
   font-weight: 400;
+  /* Aligné sur la ligne des dropdowns (56px), jamais coupé en deux lignes */
+  line-height: 56px;
+  white-space: nowrap;
 }

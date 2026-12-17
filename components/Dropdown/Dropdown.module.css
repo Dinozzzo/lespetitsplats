@@ -42,20 +42,44 @@
   transform: rotate(180deg);
 }
 
-/* Liste : posée par-dessus les cartes, défile si trop longue */
-.list {
+/* Panneau ouvert (champ + liste) : posé par-dessus les cartes */
+.panel {
   position: absolute;
   top: 100%;
   left: 0;
   z-index: 10;
   width: 100%;
-  /* 8px de padding + 4 éléments de 34px + la moitié du 5e (17px) :
-     l'élément coupé montre qu'on peut faire défiler */
-  max-height: 161px;
-  overflow-y: auto;
-  padding: 8px 0 12px;
+  padding-bottom: 12px;
   background-color: #fff;
   border-radius: 0 0 11px 11px;
+}
+
+/* Champ de recherche du dropdown */
+.search {
+  display: block;
+  width: calc(100% - 32px);
+  height: 36px;
+  margin: 0 16px 8px;
+  padding: 0 10px;
+  border: 1px solid #c6c6c6;
+  border-radius: 2px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--black);
+}
+
+.search:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 0;
+  border-color: transparent;
+}
+
+/* Liste : défile si trop longue */
+.list {
+  /* 4 éléments de 34px + la moitié du 5e (17px) :
+     l'élément coupé montre qu'on peut faire défiler */
+  max-height: 153px;
+  overflow-y: auto;
   list-style: none;
 }
 
