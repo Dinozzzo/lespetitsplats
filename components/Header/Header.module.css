@@ -21,10 +21,16 @@
   height: 128px;
 }
 
-/* Image de fond : recadrée sans déformation, assombrie, derrière tout le reste */
+/* Image de fond : recadrée sans déformation, derrière tout le reste */
 .background {
   object-fit: cover;
   z-index: -1;
+}
+
+/* Petit header : on cadre la bande de l'image montrée sur la maquette
+   (baguettes + bord du bol), un peu au-dessus du centre */
+.small .background {
+  object-position: center 46%;
 }
 
 /* Logo : sorti du flux, en haut à gauche */

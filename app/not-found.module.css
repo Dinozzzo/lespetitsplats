@@ -1,0 +1,29 @@
+/* Le main prend toute la hauteur dispo (flex: 1 dans globals.css) :
+   on le passe en flex pour que le header puisse le remplir à son tour */
+.main {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Le header remplit le main : sur un écran plus haut que la maquette,
+   l'image s'étend jusqu'au footer au lieu de laisser un vide blanc */
+.main > header {
+  flex: 1;
+}
+
+/* "404 :(" */
+.code {
+  font-family: var(--font-anton), sans-serif;
+  font-size: 80px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--yellow);
+}
+
+/* "La page que vous demandez est introuvable." */
+.message {
+  font-family: var(--font-anton), sans-serif;
+  font-size: 40px;
+  font-weight: 400;
+  color: #fff;
+}
