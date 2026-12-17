@@ -1,5 +1,5 @@
 import styles from "./RecipeList.module.css";
-import RecipeCard from "@/components/RecipeCard/RecipeCard";
+import RecipeCard from "../RecipeCard/RecipeCard";
 
 export default function RecipeList({ recipes }) {
   return (

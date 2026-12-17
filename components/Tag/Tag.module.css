@@ -1,0 +1,40 @@
+/* Le tag jaune : texte à gauche, croix à droite */
+.tag {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  width: 195px;
+  height: 53px;
+  padding: 0 18px;
+  background-color: var(--yellow);
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+/* Les valeurs sont en minuscules : majuscule à l'affichage */
+.tag::first-letter {
+  text-transform: uppercase;
+}
+
+/* Bouton croix : sans style de bouton par défaut */
+.remove {
+  display: flex;
+  flex-shrink: 0;
+  padding: 4px;
+  border: none;
+  background: none;
+  color: var(--black);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.remove:hover {
+  transform: scale(1.2);
+}
+
+.remove:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 2px;
+  border-radius: 4px;
+}

@@ -29,6 +29,20 @@
   gap: 65px;
 }
 
+/* Tags sélectionnés, sous les dropdowns ; passent à la ligne si besoin */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 20px;
+  list-style: none;
+}
+
+/* Pas de marge quand il n'y a aucun tag */
+.tags:empty {
+  display: none;
+}
+
 .count {
   font-family: var(--font-anton), sans-serif;
   font-size: 21px;

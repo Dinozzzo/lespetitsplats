@@ -1,9 +1,15 @@
-/* Bouton du dropdown fermé : texte à gauche, flèche à droite */
+/* Conteneur : cadre de référence pour positionner la liste sous le bouton */
+.dropdown {
+  position: relative;
+  width: 195px;
+}
+
+/* Bouton du dropdown : texte à gauche, flèche à droite */
 .button {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  width: 195px;
+  width: 100%;
   height: 56px;
   padding: 0 16px;
   border: none;
@@ -20,4 +26,68 @@
 .button:focus-visible {
   outline: 2px solid var(--yellow);
   outline-offset: 2px;
+}
+
+/* Ouvert : coins du bas carrés, pour se fondre avec la liste en dessous */
+.open {
+  border-radius: 11px 11px 0 0;
+}
+
+/* La flèche pivote vers le haut quand c'est ouvert */
+.arrow {
+  transition: transform 0.2s ease;
+}
+
+.open .arrow {
+  transform: rotate(180deg);
+}
+
+/* Liste : posée par-dessus les cartes, défile si trop longue */
+.list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  /* 8px de padding + 4 éléments de 34px + la moitié du 5e (17px) :
+     l'élément coupé montre qu'on peut faire défiler */
+  max-height: 161px;
+  overflow-y: auto;
+  padding: 8px 0 12px;
+  background-color: #fff;
+  border-radius: 0 0 11px 11px;
+  list-style: none;
+}
+
+/* Hauteur fixe de 34px (20px de ligne + 2 × 7px) : permet de calculer la coupe */
+.item {
+  /* Remise à zéro des styles par défaut du <button> */
+  display: block;
+  width: 100%;
+  border: none;
+  background: none;
+  font-family: inherit;
+  color: inherit;
+  text-align: left;
+
+  padding: 7px 16px;
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+/* Les listes sont en minuscules : on affiche "Lait de coco" sans toucher aux données */
+.item::first-letter {
+  text-transform: uppercase;
+}
+
+/* Survol : jaune léger (le jaune plein sera réservé à l'élément sélectionné) */
+.item:hover {
+  background-color: rgba(255, 209, 91, 0.2);
+}
+
+/* Pendant le clic : jaune plein */
+.item:active {
+  background-color: var(--yellow);
 }
