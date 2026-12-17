@@ -52,3 +52,11 @@
   line-height: 56px;
   white-space: nowrap;
 }
+
+/* Message affiché quand aucune recette ne correspond (cas A1) */
+.empty {
+  padding: 80px 20px;
+  text-align: center;
+  font-size: 18px;
+  line-height: 1.6;
+}

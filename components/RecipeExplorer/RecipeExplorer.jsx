@@ -5,23 +5,27 @@ import SearchBar from "@/components/SearchBar/SearchBar";
 import RecipeList from "@/components/RecipeList/RecipeList";
 import Dropdown from "@/components/Dropdown/Dropdown";
 import Tag from "@/components/Tag/Tag";
-import { useState } from "react";
-
-// Vérifie si une recette correspond à un tag, selon son type
-function matchesTag(recipe, tag) {
-  if (tag.type === "appliances") {
-    return recipe.appliance.toLowerCase() === tag.value;
-  }
-  if (tag.type === "ustensils") {
-    return recipe.ustensils.some((ustensil) => ustensil.toLowerCase() === tag.value);
-  }
-  return recipe.ingredients.some((item) => item.ingredient.toLowerCase() === tag.value);
-}
+import { useEffect, useState } from "react";
+import { filterRecipes, getAvailableOptions } from "@/utils/recipeFilters";
 
 // Composant client qui porte l'interactivité de l'accueil : tags, filtres et liste de recettes
 export default function RecipeExplorer({ recipes }) {
   // Tags sélectionnés : objets { type, value }, le type distingue un même mot dans deux catégories
   const [selectedTags, setSelectedTags] = useState([]);
+  // search : texte affiché dans la barre, mis à jour à chaque frappe
+  const [search, setSearch] = useState("");
+  // debouncedSearch : texte réellement utilisé pour filtrer, mis à jour après une pause
+  const [debouncedSearch, setDebouncedSearch] = useState("");
+
+  // Debounce : on attend 300 ms sans frappe avant de lancer la recherche
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(search);
+    }, 300);
+
+    // Nouvelle frappe avant la fin du délai : on annule le minuteur précédent
+    return () => clearTimeout(timer);
+  }, [search]);
 
   // Mises à jour immuables : on crée toujours un nouveau tableau
   function addTag(type, value) {
@@ -32,22 +36,12 @@ export default function RecipeExplorer({ recipes }) {
     setSelectedTags(selectedTags.filter((tag) => tag !== tagToRemove));
   }
 
-  const filteredRecipes = recipes.filter((recipe) => selectedTags.every((tag) => matchesTag(recipe, tag)));
-
-  // Listes des filtres : valeurs uniques, en minuscules pour éviter les doublons de casse,
-  // puis sans les éléments déjà sélectionnés en tag
-
-  // Ingrédients
-  const ingredients = [...new Set(filteredRecipes.flatMap((recipe) => recipe.ingredients.map((ingredient) => ingredient.ingredient.toLowerCase())))];
-  const availableIngredients = ingredients.filter((ingredient) => !selectedTags.some((tag) => tag.type === "ingredients" && tag.value === ingredient));
-
-  // Appareils
-  const appliances = [...new Set(filteredRecipes.map((recipe) => recipe.appliance.toLowerCase()))];
-  const availableAppliances = appliances.filter((appliance) => !selectedTags.some((tag) => tag.type === "appliances" && tag.value === appliance));
-
-  // Ustensiles
-  const ustensils = [...new Set(filteredRecipes.flatMap((recipe) => recipe.ustensils.map((ustensil) => ustensil.toLowerCase())))];
-  const availableUstensils = ustensils.filter((ustensil) => !selectedTags.some((tag) => tag.type === "ustensils" && tag.value === ustensil));
+  // Tout est recalculé à chaque rendu à partir des states : aucune liste dupliquée à synchroniser
+  const filteredRecipes = filterRecipes(recipes, selectedTags, debouncedSearch);
+  // Les dropdowns ne proposent que les valeurs des recettes encore affichées
+  const availableIngredients = getAvailableOptions(filteredRecipes, "ingredients", selectedTags);
+  const availableAppliances = getAvailableOptions(filteredRecipes, "appliances", selectedTags);
+  const availableUstensils = getAvailableOptions(filteredRecipes, "ustensils", selectedTags);
 
   return (
     <>
@@ -56,7 +50,7 @@ export default function RecipeExplorer({ recipes }) {
           Découvrez nos recettes <br />
           du quotidien, simples et délicieuses
         </h1>
-        <SearchBar />
+        <SearchBar value={search} onChange={setSearch} />
       </Header>
       <main className={styles.main}>
         <div className={styles.container}>
@@ -79,7 +73,12 @@ export default function RecipeExplorer({ recipes }) {
               {filteredRecipes.length} {filteredRecipes.length <= 1 ? "recette" : "recettes"}
             </p>
           </div>
-          <RecipeList recipes={filteredRecipes} />
+          {/* Aucun résultat (cas A1) : message à la place de la grille */}
+          {filteredRecipes.length === 0 ? (
+            <p className={styles.empty}>Aucune recette ne contient « {debouncedSearch} ». Vous pouvez chercher « tarte aux pommes », « poisson », etc.</p>
+          ) : (
+            <RecipeList recipes={filteredRecipes} />
+          )}
         </div>
       </main>
     </>
