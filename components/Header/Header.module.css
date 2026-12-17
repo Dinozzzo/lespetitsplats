@@ -1,0 +1,35 @@
+/* Conteneur : sert de cadre à l'image de fond (fill) et centre le contenu (children) */
+.header {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 32px;
+  padding: 0 68px;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Variantes de hauteur */
+.large {
+  height: 667px;
+}
+
+.small {
+  height: 128px;
+}
+
+/* Image de fond : recadrée sans déformation, assombrie, derrière tout le reste */
+.background {
+  object-fit: cover;
+  z-index: -1;
+}
+
+/* Logo : sorti du flux, en haut à gauche */
+.logo {
+  position: absolute;
+  top: 51px;
+  left: 68px;
+}

@@ -1,0 +1,57 @@
+/* Le formulaire : la "boîte" blanche qui contient le champ et le bouton */
+.form {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 954px;
+  height: 72px;
+  padding: 0 10px 0 35px;
+  background-color: #fff;
+  border-radius: 11px;
+}
+
+/* Le champ : prend toute la place restante, sans bordure ni contour propres */
+.input {
+  flex: 1;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--black);
+}
+
+.input::placeholder {
+  color: #7a7a7a;
+}
+
+/* Le bouton loupe : carré noir, loupe blanche */
+.button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  width: 51px;
+  height: 52px;
+  border: none;
+  border-radius: 10px;
+  background-color: var(--black);
+  color: #fff;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+/* Survol : fond jaune, loupe noire (grâce à currentColor) */
+.button:hover {
+  background-color: var(--yellow);
+  color: var(--black);
+}
+
+/* Navigation clavier : le contour de focus reste visible sur la boîte entière */
+.form:focus-within {
+  outline: 2px solid var(--yellow);
+  outline-offset: 2px;
+}
